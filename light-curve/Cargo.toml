@@ -44,7 +44,7 @@ const_format = "0.2.37"
 conv = "0.3.3"
 enum-iterator = "2.3.0"
 enumflags2 = { version = "0.7.12", features = ["serde"] }
-itertools = "0.15.0"
+itertools = "0.16.0"
 light-curve-dmdt = { version = "0.9.0", features = ["serde"] }
 light-curve-feature = { version = "0.21.0", default-features = false, features = ["fast-math"] }
 macro_const = "0.1.0"
