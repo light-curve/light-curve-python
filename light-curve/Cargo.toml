@@ -52,7 +52,7 @@ macro_const = "0.1.0"
 # (our .so + pyarrow's libarrow both bundle mimalloc). v2 uses a separate
 # code path that does not conflict with pyarrow's v3 instance.
 # See https://github.com/microsoft/mimalloc/issues/1287
-mimalloc = { version = "0.1.52", features = [
+mimalloc = { version = "3.7.3", features = [
     "local_dynamic_tls",
     "v2",
 ], optional = true }
