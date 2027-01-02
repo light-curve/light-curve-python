@@ -7,6 +7,7 @@ use light_curve_feature::transformers::{
 };
 use pyo3::prelude::*;
 use pyo3::types::{PyBool, PyString};
+use std::str::FromStr;
 
 #[derive(Clone, Copy, Sequence)]
 pub(crate) enum StockTransformer {
@@ -39,10 +40,10 @@ impl StockTransformer {
     }
 }
 
-impl TryFrom<&str> for StockTransformer {
-    type Error = Exception;
+impl FromStr for StockTransformer {
+    type Err = Exception;
 
-    fn try_from(s: &str) -> Res<Self> {
+    fn from_str(s: &str) -> Res<Self> {
         Ok(match s {
             "arcsinh" => Self::Arcsinh,
             "clipped_lg" => Self::ClippedLg,
@@ -120,7 +121,7 @@ pub(crate) fn parse_transform(
                 // py_str.to_str() is Python 3.10+ only
                 let cow_string = py_str.to_cow()?;
                 let s = cow_string.as_ref();
-                match s.try_into() {
+                match s.parse::<StockTransformer>() {
                     Ok(stock_transformer) => Ok(Some(stock_transformer)),
                     _ => {
                         if s == "default" {
